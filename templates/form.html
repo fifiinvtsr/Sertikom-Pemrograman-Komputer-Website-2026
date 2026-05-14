@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frozeria Stok - {{ 'Tambah' if mode == 'tambah' else 'Edit' }} Barang">
+    <title>Frozeria Stok - {{ 'Tambah Barang Baru' if mode == 'tambah' else 'Edit Barang' }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="/" class="navbar-brand" id="brand-link">Frozeria <span>Stok</span></a>
+            <div class="navbar-links">
+                <a href="/" class="nav-link active" id="nav-dashboard">Dashboard</a>
+                <a href="/kategori" class="nav-link" id="nav-kategori">Kategori</a>
+                <a href="/bantuan" class="nav-link" id="nav-bantuan">Bantuan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <!-- Page Header -->
+        <div class="detail-page-header" id="form-page-header">
+            <div class="detail-page-header-left">
+                <a href="javascript:history.back()" class="btn btn-back" id="btn-kembali">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Kembali
+                </a>
+                <h1 class="page-title" id="form-page-title">{{ 'Tambah Barang Baru' if mode == 'tambah' else 'Edit Barang' }}</h1>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-page-card" id="form-page-card">
+            <form id="barang-form" onsubmit="handleFormSubmit(event)">
+
+                <!-- Foto Upload Section -->
+                <fieldset class="form-fieldset" id="fieldset-foto">
+                    <legend>Foto barang</legend>
+                    <div class="photo-dropzone" id="photo-dropzone" onclick="document.getElementById('foto-input').click()">
+                        <img id="photo-preview" src="" alt="Preview" style="display:none;">
+                        <div class="dropzone-placeholder" id="dropzone-placeholder">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <p class="dropzone-text">Klik untuk memilih foto, atau seret file ke sini</p>
+                            <p class="dropzone-hint">Format: JPG, PNG — Maks. 2 MB</p>
+                        </div>
+                        <input type="file" id="foto-input" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="previewPhoto(this)">
+                    </div>
+                    <div class="dropzone-actions" id="dropzone-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-pilih-foto" onclick="document.getElementById('foto-input').click()">Pilih Foto</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-hapus-foto" onclick="clearPhoto()" style="display:none;">Hapus Foto</button>
+                    </div>
+                </fieldset>
+
+                <!-- Form Fields -->
+                <div class="form-page-fields">
+                    <div class="form-group">
+                        <label for="input-nama">Nama barang <span class="required">*</span></label>
+                        <input type="text" id="input-nama" placeholder="Masukkan nama barang" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="input-kategori">Kategori <span class="required">*</span></label>
+                            <select id="input-kategori" required>
+                                <option value="">Pilih kategori</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-satuan">Satuan <span class="required">*</span></label>
+                            <select id="input-satuan" required>
+                                <option value="">Pilih satuan</option>
+                                <option value="pcs">pcs</option>
+                                <option value="pack">pack</option>
+                                <option value="box">box</option>
+                                <option value="kg">kg</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="input-stok">Jumlah stok <span class="required">*</span></label>
+                            <input type="number" id="input-stok" placeholder="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-stok-min">Stok minimum</label>
+                            <input type="number" id="input-stok-min" placeholder="20" min="0" value="20">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="input-harga">Harga jual (Rp)</label>
+                            <input type="number" id="input-harga" placeholder="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-harga-beli">Harga beli (Rp)</label>
+                            <input type="number" id="input-harga-beli" placeholder="0" min="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="input-berat">Berat / ukuran</label>
+                            <input type="text" id="input-berat" placeholder="contoh: 500 gram">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-lokasi">Lokasi simpan</label>
+                            <input type="text" id="input-lokasi" placeholder="contoh: Rak A-3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-deskripsi">Deskripsi</label>
+                        <textarea id="input-deskripsi" rows="4" placeholder="Deskripsi barang (opsional)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-page-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-batal" onclick="history.back()">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="btn-simpan">Simpan Barang</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const FORM_MODE = '{{ mode }}';
+        const BARANG_ID = {{ barang_id }};
+    </script>
+    <script src="{{ url_for('static', filename='form.js') }}"></script>
+</body>
+</html>

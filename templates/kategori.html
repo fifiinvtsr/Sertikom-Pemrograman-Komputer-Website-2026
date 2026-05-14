@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frozeria Stok - Daftar Kategori">
+    <title>Frozeria Stok - Kategori</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="/" class="navbar-brand" id="brand-link">Frozeria <span>Stok</span></a>
+            <div class="navbar-links">
+                <a href="/" class="nav-link" id="nav-dashboard">Dashboard</a>
+                <a href="/kategori" class="nav-link active" id="nav-kategori">Kategori</a>
+                <a href="/bantuan" class="nav-link" id="nav-bantuan">Bantuan</a>
+            </div>
+        </div>
+        <a href="/tambah-kategori" class="btn btn-primary" id="btn-tambah-kategori">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Tambah Kategori
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <!-- Page Header -->
+        <h1 class="page-title" id="kategori-page-title" style="margin-bottom: 20px;">Daftar Kategori</h1>
+
+        <!-- Search -->
+        <div class="search-bar" id="kategori-search-bar" style="margin-bottom: 20px;">
+            <div class="search-input-wrapper" style="max-width: 400px;">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="text" id="search-kategori" placeholder="Cari kategori..." oninput="loadKategori()">
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <section class="table-section" id="kategori-table-section">
+            <div class="table-wrapper">
+                <table class="data-table" id="kategori-table">
+                    <thead>
+                        <tr>
+                            <th>NAMA KATEGORI</th>
+                            <th>JUMLAH BARANG</th>
+                            <th>DIBUAT</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kategori-tbody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer" id="kategori-footer">
+                <span id="kategori-count">0 kategori terdaftar</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: Delete Confirmation (Langkah 3) -->
+    <div class="modal-overlay" id="modal-delete" onclick="closeDeleteModal()">
+        <div class="modal modal-delete-confirm" onclick="event.stopPropagation()">
+            <div class="delete-confirm-body">
+                <div class="delete-confirm-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 9v4M12 17h.01" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="delete-confirm-text">
+                    <h3>Hapus barang?</h3>
+                    <p id="delete-message">Data kategori akan dihapus secara permanen dari sistem. Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+            </div>
+            <div class="delete-confirm-actions">
+                <button class="btn btn-secondary" id="btn-batal-hapus" onclick="closeDeleteModal()">Batal</button>
+                <button class="btn btn-danger" id="btn-ya-hapus" onclick="confirmDelete()">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='kategori.js') }}"></script>
+</body>
+</html>

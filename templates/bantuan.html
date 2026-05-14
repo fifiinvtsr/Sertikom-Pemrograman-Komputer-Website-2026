@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frozeria Stok - Panduan Penggunaan Sistem">
+    <title>Frozeria Stok - Bantuan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="/" class="navbar-brand" id="brand-link">Frozeria <span>Stok</span></a>
+            <div class="navbar-links">
+                <a href="/" class="nav-link" id="nav-dashboard">Dashboard</a>
+                <a href="/kategori" class="nav-link" id="nav-kategori">Kategori</a>
+                <a href="/bantuan" class="nav-link active" id="nav-bantuan">Bantuan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <h1 class="page-title" id="bantuan-title" style="margin-bottom: 24px;">Panduan Penggunaan Sistem</h1>
+
+        <!-- Guide: Cara menambah barang baru -->
+        <div class="guide-card" id="guide-tambah-barang">
+            <h2 class="guide-card-title">Cara menambah barang baru</h2>
+            <ol class="guide-steps">
+                <li>Buka halaman <strong>Dashboard</strong>, klik tombol <strong>+ Tambah Barang</strong> di kanan atas.</li>
+                <li>Unggah foto barang (opsional), lalu isi formulir: nama, kategori, satuan, jumlah stok, harga, dan lainnya.</li>
+                <li>Klik <strong>Simpan Barang</strong>. Barang akan muncul di daftar dashboard.</li>
+            </ol>
+        </div>
+
+        <!-- Guide: Cara update stok barang masuk -->
+        <div class="guide-card" id="guide-update-stok">
+            <h2 class="guide-card-title">Cara update stok barang masuk</h2>
+            <ol class="guide-steps">
+                <li>Temukan barang di dashboard menggunakan kolom pencarian atau filter kategori.</li>
+                <li>Klik tombol <strong>Edit</strong> pada baris barang tersebut.</li>
+                <li>Ubah nilai <strong>Jumlah stok</strong> sesuai kondisi saat ini, lalu klik <strong>Simpan Barang</strong>.</li>
+            </ol>
+        </div>
+
+        <!-- Guide: Cara mengelola kategori -->
+        <div class="guide-card" id="guide-kelola-kategori">
+            <h2 class="guide-card-title">Cara mengelola kategori</h2>
+            <ol class="guide-steps">
+                <li>Buka halaman <strong>Kategori</strong> dari navigasi atas.</li>
+                <li>Tambah, edit, atau hapus kategori sesuai kebutuhan toko.</li>
+                <li>Menghapus kategori tidak akan menghapus barang — barang akan menjadi tidak berkategori.</li>
+            </ol>
+        </div>
+
+        <!-- Note -->
+        <div class="guide-note" id="guide-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Satuan barang diisi bebas sesuai kebutuhan — misalnya: <strong>pcs</strong>, <strong>pack</strong>, <strong>box</strong>, <strong>kg</strong>, <strong>liter</strong>, dan lain-lain.</span>
+        </div>
+
+        <!-- Developer Info -->
+        <div class="developer-info" id="developer-info">
+            <h2 class="developer-info-title">Informasi Pribadi</h2>
+            <table class="developer-table">
+                <tbody>
+                    <tr>
+                        <td class="dev-label">Nama</td>
+                        <td class="dev-value">Fifi Novitasari</td>
+                    </tr>
+                    <tr>
+                        <td class="dev-label">NIM</td>
+                        <td class="dev-value">2241760035</td>
+                    </tr>
+                    <tr>
+                        <td class="dev-label">Alamat</td>
+                        <td class="dev-value">Politeknik Negeri Malang</td>
+                    </tr>
+                    <tr>
+                        <td class="dev-label">Nomor Telepon</td>
+                        <td class="dev-value">087758198469</td>
+                    </tr>
+                    <tr>
+                        <td class="dev-label">Email</td>
+                        <td class="dev-value"><a href="mailto:2241760035@student.polinema.ac.id">2241760035@student.polinema.ac.id</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frozeria Stok - Detail Barang">
+    <title>Frozeria Stok - Detail Barang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="/" class="navbar-brand" id="brand-link">Frozeria <span>Stok</span></a>
+            <div class="navbar-links">
+                <a href="/" class="nav-link active" id="nav-dashboard">Dashboard</a>
+                <a href="/kategori" class="nav-link" id="nav-kategori">Kategori</a>
+                <a href="/bantuan" class="nav-link" id="nav-bantuan">Bantuan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <!-- Page Header -->
+        <div class="detail-page-header" id="detail-page-header">
+            <div class="detail-page-header-left">
+                <a href="/" class="btn btn-back" id="btn-kembali">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Kembali
+                </a>
+                <h1 class="page-title">Detail Barang</h1>
+            </div>
+            <div class="detail-page-header-right">
+                <a href="/edit/{{ barang_id }}" class="btn btn-secondary" id="btn-edit-detail">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Edit Barang
+                </a>
+                <button class="btn btn-outline btn-outline-danger" id="btn-hapus-detail" onclick="hapusBarang()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Hapus
+                </button>
+            </div>
+        </div>
+
+        <!-- Detail Card -->
+        <div class="detail-card" id="detail-card">
+            <!-- Product Header -->
+            <div class="product-header" id="product-header">
+                <div class="product-photo-wrapper" id="product-photo-wrapper">
+                    <img id="product-photo" src="" alt="Foto Barang" style="display:none;">
+                    <div class="photo-placeholder" id="photo-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <label class="photo-upload-btn" for="foto-upload" title="Upload foto">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2"/></svg>
+                    </label>
+                    <input type="file" id="foto-upload" accept="image/*" style="display:none;" onchange="uploadFoto(this)">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-name" id="product-name">-</h2>
+                    <span class="badge-kategori" id="product-kategori">-</span>
+                </div>
+            </div>
+
+            <!-- Detail Info Grid -->
+            <div class="detail-info-grid" id="detail-info-grid">
+                <div class="info-cell" id="info-stok">
+                    <div class="info-label">Jumlah stok</div>
+                    <div class="info-value" id="val-stok">-</div>
+                </div>
+                <div class="info-cell" id="info-stok-min">
+                    <div class="info-label">Stok minimum</div>
+                    <div class="info-value" id="val-stok-min">-</div>
+                </div>
+                <div class="info-cell" id="info-harga-jual">
+                    <div class="info-label">Harga jual</div>
+                    <div class="info-value" id="val-harga-jual">-</div>
+                </div>
+                <div class="info-cell" id="info-harga-beli">
+                    <div class="info-label">Harga beli</div>
+                    <div class="info-value" id="val-harga-beli">-</div>
+                </div>
+                <div class="info-cell" id="info-berat">
+                    <div class="info-label">Berat / ukuran</div>
+                    <div class="info-value" id="val-berat">-</div>
+                </div>
+                <div class="info-cell" id="info-lokasi">
+                    <div class="info-label">Lokasi simpan</div>
+                    <div class="info-value" id="val-lokasi">-</div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="detail-description" id="detail-description">
+                <div class="info-label">Deskripsi</div>
+                <p class="info-value desc-text" id="val-deskripsi">-</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Delete Confirmation (Langkah 3) -->
+    <div class="modal-overlay" id="modal-delete" onclick="closeDeleteModal()">
+        <div class="modal modal-delete-confirm" onclick="event.stopPropagation()">
+            <div class="delete-confirm-body">
+                <div class="delete-confirm-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 9v4M12 17h.01" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="delete-confirm-text">
+                    <h3>Hapus barang?</h3>
+                    <p id="delete-message">Data barang akan dihapus secara permanen dari sistem. Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+            </div>
+            <div class="delete-confirm-actions">
+                <button class="btn btn-secondary" id="btn-batal-hapus" onclick="closeDeleteModal()">Batal</button>
+                <button class="btn btn-danger" id="btn-ya-hapus" onclick="confirmDelete()">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BARANG_ID = {{ barang_id }};
+    </script>
+    <script src="{{ url_for('static', filename='detail.js') }}"></script>
+</body>
+</html>
